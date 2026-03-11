@@ -1,0 +1,18 @@
+# Profil test : H2, JWT court pour tests d'expiration
+spring:
+  datasource:
+    url: jdbc:h2:mem:authdb_test;DB_CLOSE_DELAY=-1;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE
+  jpa:
+    show-sql: false
+
+app:
+  jwt:
+    secret: test-secret-min-32-bytes-for-hs256-xxxxxxxx
+    access-token-validity-seconds: 60
+    refresh-token-validity-seconds: 120
+  security:
+    bcrypt-strength: 10
+  cors:
+    allowed-origins: ""
+  refresh-token:
+    cleanup-enabled: false
